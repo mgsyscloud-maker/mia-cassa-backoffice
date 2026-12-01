@@ -1,0 +1,10 @@
+{
+ "version": "1.0.294",
+ "build": 294,
+ "url": "https://uynbsxnqzenipbsquhqg.supabase.co/storage/v1/object/authenticated/app/android/mia-cassa-1.0.294.apk",
+ "sha256": "ab66bb02ee1162dffecb05495602f3a134327197482cb27f0d5d24fafc98e203",
+ "size_bytes": 82900333,
+ "platform": "android",
+ "date": "01/12/2026",
+ "notes": "Pulizia del codice: tolte parti mai usate, nessun cambiamento per chi usa la cassa"
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f6b52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tessera">
+<title>Tessera fedeltà</title>
+<script src="config.js"></script>
+<style>
+  :root { --brand: #1f6b52; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #eef2f0; color: #111; min-height: 100vh;
+         display: flex; flex-direction: column; align-items: center; padding: 24px 16px env(safe-area-inset-bottom); }
+  .carta { width: 100%; max-width: 420px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+  .testa { background: linear-gradient(135deg, var(--brand), #2f8f6f); color: #fff; padding: 22px 22px 18px; }
+  .testa .az { font-size: 20px; font-weight: 800; letter-spacing: .2px; }
+  .testa .tipo { opacity: .85; font-size: 13px; margin-top: 2px; text-transform: uppercase; letter-spacing: 1.5px; }
+  .testa .nome { font-size: 17px; margin-top: 18px; font-weight: 600; }
+  .punti { display: flex; align-items: baseline; gap: 8px; padding: 18px 22px 4px; }
+  .punti b { font-size: 40px; color: var(--brand); line-height: 1; }
+  .codice { padding: 14px 18px 22px; text-align: center; }
+  .codice svg { width: 100%; max-width: 330px; height: 110px; }
+  .num { font: 600 18px/1.4 ui-monospace, Menlo, monospace; letter-spacing: 3px; }
+  .muted { color: #666; font-size: 13px; }
+  .azioni { width: 100%; max-width: 420px; margin-top: 18px; display: grid; gap: 10px; }
+  .azioni button, .azioni a { display: block; text-align: center; border: 0; border-radius: 14px; padding: 14px; font-size: 16px; font-weight: 700;
+         text-decoration: none; cursor: pointer; background: #fff; color: #111; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .azioni .wallet { background: #000; color: #fff; }
+  .aiuto { width: 100%; max-width: 420px; margin-top: 14px; background: #fff; border-radius: 14px; padding: 14px 16px; display: none; font-size: 15px; line-height: 1.5; }
+  .err { max-width: 420px; background: #fff; border-radius: 16px; padding: 22px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="app"><p class="muted">Carico la tessera…</p></div>
+<script>!function(){var e=window.MIA_CASSA_CLOUD||{},a=(location.hash||"").slice(1);function i(e){return String(null==e?"":e).replace(/[&<>"']/g,function(e){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[e]})}a&&e.url?fetch(e.url+"/rest/v1/rpc/tessera_pubblica",{method:"POST",headers:{apikey:e.key,"Content-Type":"application/json"},body:JSON.stringify({p_token:a})}).then(function(e){return e.json()}).then(function(t){t&&t.tessera?function(t){document.title="Tessera "+(t.azienda||""),document.getElementById("app").innerHTML='<div class="carta"><div class="testa"><div class="az">'+i(t.azienda)+'</div><div class="tipo">Tessera fedeltà</div><div class="nome">'+i(t.nome)+'</div></div><div class="punti"><b>'+Number(t.punti||0).toLocaleString("it-IT")+'</b><span>punti</span></div><div class="codice">'+function(e){var a=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"],i=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"],t=["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"];if(!/^\d{13}$/.test(e))return"";var n,s=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"][+e[0]],o="101";for(n=1;n<=6;n++)o+=("L"===s[n-1]?a:i)[+e[n]];for(o+="01010",n=7;n<=12;n++)o+=t[+e[n]];o+="101";var r="";for(n=0;n<o.length;n++)"1"===o[n]&&(r+='<rect x="'+(n+10)+'" y="0" width="1" height="60"/>');return'<svg viewBox="0 0 115 60" preserveAspectRatio="none" shape-rendering="crispEdges" fill="#000">'+r+"</svg>"}(t.tessera)+'<div class="num">'+i(t.tessera)+'</div><div class="muted" style="margin-top:6px">Mostra il codice in cassa per accumulare e usare i punti</div></div></div><div class="azioni">'+(e.walletApple?'<a class="wallet" href="'+i(e.walletApple+a)+'"> Aggiungi a Apple Wallet</a>':"")+(e.walletGoogle?'<a class="wallet" href="'+i(e.walletGoogle+a)+'">Aggiungi a Google Wallet</a>':"")+'<button id="home">📱 Salva sul telefono</button></div><div class="aiuto" id="aiuto"></div>',document.getElementById("home").onclick=function(){var e=document.getElementById("aiuto"),a=/iphone|ipad|ipod/i.test(navigator.userAgent);e.style.display="block",e.innerHTML=a?"Su iPhone: tocca <b>Condividi</b> (il quadrato con la freccia in basso) e poi <b>Aggiungi alla schermata Home</b>. La tessera sarà sempre a portata di mano, anche senza cercare l'email.":"Su Android: apri il menu <b>⋮</b> del browser e tocca <b>Aggiungi a schermata Home</b> (o <b>Installa</b>). La tessera sarà sempre a portata di mano."}}(t):document.getElementById("app").innerHTML='<div class="err">Tessera non trovata: chiedi in cassa di rimandartela.</div>'}).catch(function(){document.getElementById("app").innerHTML='<div class="err">Senza connessione: riprova tra poco.</div>'}):document.getElementById("app").innerHTML='<div class="err">Link della tessera non valido.</div>'}();</script>
+</body>
+</html>
