@@ -220,7 +220,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
 <div class="man">
 <div class="card man-testa">
   <div class="row"><div class="grow"><h2 style="margin:0">📘 Manuale di installazione Kalù</h2>
-  <div class="muted">Per i tecnici REDIPOS e dei rivenditori · aggiornato al 17/12/2026 · app <b>1.0.352</b> (Android, Windows, Raspberry Pi)</div></div>
+  <div class="muted">Per i tecnici REDIPOS e dei rivenditori · aggiornato al 23/12/2026 · app <b>1.0.369</b> (Android, Windows, Raspberry Pi)</div></div>
   <button id="manStampa">Stampa / salva PDF</button></div>
   <div class="man-cerca"><input id="manCerca" placeholder="Cerca nel manuale (es. Dibal, kiosk, firewall, 8080)…"></div>
   <div class="man-indice" id="manIndice"></div>
@@ -246,6 +246,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <tr><td><b>Solo asporto e delivery</b></td><td>centrale ordini, forno, rider, comande, scontrini e fatture</td></tr>
   <tr><td><b>Solo kiosk</b></td><td>kiosk autonomo: menu, pagamento, scontrino sulla sua RT, comande in cucina</td></tr>
 </table>
+<p class="avviso">⚠ Dalla <b>1.0.369</b> ogni cassa usa solo le funzioni <b>accese su quella cassa</b>: parte dalla base della sua versione e il tecnico accende il resto, una funzione alla volta (sezione <b>2b</b>). La licenza resta il limite per le funzioni a pagamento.</p>
 <p class="muted">Pacchetti a pagamento: tavoli, palmari, monitor cucina (kds), prenotazioni, fatture, fidelity, listini, menu del giorno, ordini online, tabacchi, Gratta e Vinci, bracciali, cassa automatica, POS integrato, traduzioni, clienti, report, operatori, backup, comande, eliminacode, delivery, display pubblicità, kiosk. Extra: cassa in più, palmare in più. Ogni aggiunta crea un addebito a rateo (Licenza e casse › Addebiti).</p>
 
 <h4>Cronologia delle modifiche eseguite</h4>
@@ -269,6 +270,9 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <tr><td>14/12</td><td>1.0.344 → 1.0.350</td><td>Ordini del QR confermati dal palmare; avviso 18+ in cassa e blocco nel kiosk; banco "Vendita N"; codici prodotto da 300; assistenza sulle casse aggiuntive; categoria non impostata = a pezzi.</td></tr>
   <tr><td>15/12</td><td><b>1.0.352</b></td><td><b>Kiosk self-service</b> collegato e <b>kiosk autonomo</b> (versione Solo kiosk) con upselling e cross-selling; conto chiesto dal menu QR, anche diviso. Pubblicata a tutte le casse.</td></tr>
   <tr><td>17/12</td><td>portale, cloud 0081</td><td>Questo manuale nel backoffice dei tecnici; <b>link di registrazione</b> per i codici temporanei dei tecnici (pagina per il telefono con prova del codice).</td></tr>
+  <tr><td>18/12</td><td>1.0.356 → 1.0.358</td><td><b>Area tecnico</b> in cassa con password tecnico (diagnostica, prova di carico, registro errori); assistenza remota anche in modalità prova; quote già pagate protette.</td></tr>
+  <tr><td>19–22/12</td><td>1.0.359 → 1.0.368</td><td><b>Blocco dei tavoli</b>: un tavolo si lavora da un solo punto alla volta (palmare, cassa, cassa aggiuntiva), si libera da solo dopo 2 minuti fermo, <b>Sblocca</b> in cassa; ordini QR che aspettano lo sblocco; prove di carico con 50 tavoli; velocità sotto carico.</td></tr>
+  <tr><td>23/12</td><td><b>1.0.369</b></td><td><b>Funzioni di ogni singola cassa</b> (base per versione + funzioni accese a mano dal backoffice o dall'Area tecnico); <b>permessi degli operatori in cinque sezioni</b> (Cassa, Sala, Magazzino, Marketing e gift, Gestione); nel backoffice l'ambiente e la cassa su cui lavori scritti grandi in alto.</td></tr>
 </table>
 
 <h4>Cose ancora aperte (da sapere prima di installare)</h4>
@@ -278,6 +282,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <li><b>Dibal, RT Axon, POS Nexi, pagAmico, kiosk, eliminacode su TV:</b> scritti dai protocolli dei produttori, da confermare sul campo (sezione 11).</li>
   <li><b>Commercialista:</b> voce unica sullo scontrino, buono per ticket oltre il conto (spento di serie), tabacchi a IVA 0 natura N2.</li>
   <li><b>Prezzi</b> da mettere in Base e pacchetti: Kiosk, Solo kiosk, Eliminacode, Solo eliminacode, Display pubblicità.</li>
+  <li><b>Aggiornamento alla 1.0.369:</b> le casse già installate <b>ripartono dalla base</b>. Dopo l'aggiornamento riaccendere le funzioni di ogni cassa (sezione 2b), altrimenti palmari, monitor cucina, fidelity, delivery, kiosk, eliminacode, report, clienti e operatori restano spenti.</li>
 </ul>
 </section>
 
@@ -379,8 +384,68 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   </li>
   <li>Salva: compare il riepilogo <b>Da addebitare</b>; l'elenco è in <b>Licenza e casse › Addebiti</b>.</li>
   <li>Annota il <b>codice licenza</b>.</li>
+  <li>Dopo l'attivazione della cassa (sezione 3): <b>Licenza e casse › Funzioni</b> sotto la cassa, per accendere quello che deve usare (sezione 2b).</li>
 </ol>
 <p class="avviso">⚠ Un locale = una licenza = un codice. Per un secondo punto vendita serve un <b>nuovo locale</b> con la sua licenza (sezione 5), non una cassa in più.</p>
+</section>
+
+<section class="card" data-man="funzioni" data-titolo="2b · Funzioni di ogni cassa e permessi degli operatori">
+<h3>2b · Funzioni di ogni cassa e permessi degli operatori (dalla 1.0.369)</h3>
+<p>Ogni cassa del locale si abilita <b>funzione per funzione</b>. Si parte da una <b>base</b> che dipende dalla versione della licenza; tutto il resto si accende a mano, cassa per cassa, <b>che sia a pagamento o no</b>. Così due casse dello stesso locale possono fare cose diverse (es. la cassa del ristorante con palmari e monitor cucina, quella del bar solo banco).</p>
+
+<h4>2b.1 · La base di ogni versione</h4>
+<table class="t">
+  <tr><th>Versione</th><th>Accese da sole su ogni cassa</th></tr>
+  <tr><td><b>Ristorazione</b></td><td>cassa (vendita, scontrini, chiusure, archivio), <b>sala e tavoli</b>, <b>fatture</b>, <b>divisione del conto</b>, <b>prenotazioni</b>, <b>stampanti comande</b></td></tr>
+  <tr><td><b>Retail</b></td><td>cassa (vendita, scontrini, chiusure, archivio) e <b>fatture</b></td></tr>
+  <tr><td><b>Solo eliminacode</b></td><td>eliminacode</td></tr>
+  <tr><td><b>Solo asporto e delivery</b></td><td>asporto e delivery, stampanti comande, fatture</td></tr>
+  <tr><td><b>Solo kiosk</b></td><td>kiosk, stampanti comande, POS integrato</td></tr>
+</table>
+<p class="muted">Vendita, scontrini, chiusure fiscali e archivio <b>non si spengono mai</b>. Tutto il resto (palmari, monitor cucina, fidelity e marketing, listini avanzati, menu del giorno, ordini online, delivery, tabacchi, Gratta e Vinci, bracciali, cassa automatica, POS integrato, traduzioni, clienti, report, operatori, casse aggiuntive, eliminacode, kiosk, display pubblicità) è <b>spento</b> finché il tecnico non lo accende.</p>
+
+<h4>2b.2 · Accendere le funzioni dal backoffice (consigliato)</h4>
+<ol>
+  <li>Scegli il locale: in alto compare grande <b>"Stai lavorando su cliente · locale"</b>. Controlla di essere nel locale giusto.</li>
+  <li><b>Attività › Licenza e casse</b> › nella riga della cassa tocca <b>Funzioni</b>.</li>
+  <li>Spunta le funzioni da usare su quella cassa. Ogni riga dice se è nella <b>base</b> e se il pacchetto è <b>non in licenza</b>.</li>
+  <li>Pulsanti rapidi: <b>Torna alla base</b> oppure <b>Accendi tutto quello della licenza</b>.</li>
+  <li><b>Salva</b>: la cassa le riceve entro pochi secondi se è accesa e con internet; altrimenti appena si ricollega.</li>
+</ol>
+
+<h4>2b.3 · Accendere le funzioni dalla cassa</h4>
+<ol>
+  <li>In cassa: <b>Impostazioni › Assistenza › Area tecnico</b> › <b>password tecnico</b> (o codice di 6 cifre).</li>
+  <li><b>Funzioni di questa cassa</b>: un interruttore per ogni funzione, con gli stessi pulsanti <b>Torna alla base</b> e <b>Accendi tutto quello della licenza</b>.</li>
+  <li>La scelta arriva anche nel backoffice.</li>
+</ol>
+
+<h4>2b.4 · Regole da sapere</h4>
+<ul>
+  <li><b>A pagamento:</b> una funzione si usa solo se è <b>accesa sulla cassa</b> e il suo pacchetto è <b>nella licenza</b>. Accenderla non la fa pagare: si addebita aggiungendo il pacchetto alla licenza (sezione 2).</li>
+  <li><b>Messaggi in cassa:</b> "<i>pacchetto non attivo</i>" = manca nella licenza (lo attiva il rivenditore); "<i>non accesa su questa cassa</i>" = è nella licenza ma spenta su quella cassa (la accende il tecnico).</li>
+  <li><b>Backup nel cloud:</b> vale per tutto il locale e non si spegne cassa per cassa (serve per sostituire una cassa guasta).</li>
+  <li><b>Casse aggiuntive (cloni):</b> seguono le funzioni della loro cassa principale. Per usare le casse aggiuntive, sulla principale va accesa la funzione <b>Casse aggiuntive</b>.</li>
+  <li><b>Palmari e monitor cucina</b> si collegano alla cassa principale: le funzioni <b>Palmari</b> e <b>Monitor cucina</b> vanno accese su quella cassa.</li>
+  <li><b>Profilo della cassa</b> (Completa, Ristorante, Bar, Alimentari, sezione 4.2) e funzioni si sommano: il profilo cambia il modo di lavorare, le funzioni dicono cosa si può usare.</li>
+  <li><b>Modalità prova</b> (Area tecnico › Prova di carico): tutte le funzioni della licenza restano accese, anche se spente sulla cassa.</li>
+  <li><b>Cassa senza licenza</b> (copia demo non attivata): tutte le funzioni visibili, senza scontrini fiscali.</li>
+</ul>
+
+<h4>2b.5 · Casse già installate prima della 1.0.369</h4>
+<p class="avviso">⚠ Con l'aggiornamento alla 1.0.369 <b>tutte le casse collegate a una licenza ripartono dalla base</b>. Subito dopo l'aggiornamento, per ogni cassa: backoffice › <b>Licenza e casse › Funzioni</b> › <b>Accendi tutto quello della licenza</b> (oppure scegli quelle che usava) › <b>Salva</b>. Poi controllare in cassa che palmari, monitor cucina, kiosk ed eliminacode si colleghino.</p>
+
+<h4>2b.6 · Permessi degli operatori in cinque sezioni</h4>
+<p>In cassa (<b>Impostazioni › Operatori, PIN, bracciali e permessi</b>) e nel backoffice (<b>Personale › Operatori e permessi</b>) i permessi sono divisi per sezione; ogni sezione ha il tasto <b>Tutti / Togli tutti</b> e i singoli permessi. I ruoli pronti (Amministratore, Responsabile, Cassiere, Cameriere…) restano e si personalizzano.</p>
+<table class="t">
+  <tr><th>Sezione</th><th>Permessi</th></tr>
+  <tr><td><b>Cassa</b></td><td>incassare, dividere il conto, sconti, prezzo libero, cambio listino, annullare un conto, aprire il cassetto, fatture, incasso dal palmare, archivio, ristampe, annulli e resi</td></tr>
+  <tr><td><b>Sala</b></td><td>comande, varianti e note, storni, spostare e unire tavoli, prenotazioni, chiedere il conto dal palmare, preconto, usare i palmari, centri di produzione</td></tr>
+  <tr><td><b>Magazzino</b></td><td>catalogo, prezzi, varianti, listini e menu; tabacchi (listino, scorte, riordino)</td></tr>
+  <tr><td><b>Marketing e gift</b></td><td>marketing (fidelity, convenzioni, promozioni), clienti, <b>buoni e gift</b> (vedere, ristampare e annullare i buoni della cassa) — nuovo</td></tr>
+  <tr><td><b>Gestione</b></td><td>report e incassi, chiusure X/Z, operatori e permessi, backup, tutte le altre impostazioni</td></tr>
+</table>
+<p class="muted">Il nuovo permesso <b>buoni</b> è stato dato da solo agli operatori che avevano già impostazioni, marketing o annulla conto. Un operatore non vede una funzione se manca il permesso <b>oppure</b> se la funzione è spenta su quella cassa.</p>
 </section>
 
 <section class="card" data-man="base" data-titolo="3 · Installazione base della cassa (per sistema operativo)">
@@ -395,6 +460,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <li>Apri Kalù › <b>Come userai questo dispositivo?</b> › <b>Cassa</b>.</li>
   <li><b>Impostazioni › Attività e licenza › Attiva la licenza</b> › codice licenza › nome della cassa. Prima di confermare la cassa mostra a quale locale porta il codice e quante casse ci sono già: controllare.</li>
   <li>Se la licenza non ha ancora la versione si apre <b>"Cosa attivi su questa cassa?"</b>: versione, pacchetti, importo; conferma con <b>password tecnico</b> o <b>codice di 6 cifre</b>.</li>
+  <li>La cassa parte con la <b>base della versione</b>: accendi le altre funzioni che deve usare (sezione 2b).</li>
   <li>Continua con le <b>verifiche comuni</b> (3.4).</li>
 </ol>
 <p class="muted">Gli aggiornamenti arrivano dal backoffice (Aggiorna ora), ma Android chiede sempre di toccare <b>Installa</b> sul dispositivo: serve qualcuno sul posto. Niente backup di Google: i dati non si trasferiscono su un altro telefono (si usa il ripristino dal cloud).</p>
@@ -407,7 +473,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <li>Scelte: <b>Icona sul desktop</b> e, per una cassa, <b>Apri Kalù all'accensione del computer</b>.</li>
   <li>L'installatore mette Kalù in <code>C:\Program Files\Mia Cassa</code> (il nome della cartella resta quello vecchio, è normale) e crea la regola del firewall <b>"Mia Cassa"</b> per le reti <b>Private e di dominio</b>.</li>
   <li><b>Importante:</b> in Impostazioni di Windows › Rete, la rete del locale deve essere <b>Privata</b>; se è "Pubblica" palmari, monitor e kiosk non trovano la cassa.</li>
-  <li>Apri Kalù › <b>Cassa</b> › attivazione come per Android (punti 4–5 di 3.1).</li>
+  <li>Apri Kalù › <b>Cassa</b> › attivazione come per Android (punti 4–6 di 3.1).</li>
   <li>Verifiche comuni (3.4).</li>
 </ol>
 <p class="muted">Gli aggiornamenti si installano da soli in silenzio e Kalù si riapre. Su Windows Kalù può anche: fare da PC per HFT delle bilance Helmac, pilotare un display VFD 2×20 e aprire lo schermo del cliente sul secondo monitor.</p>
@@ -422,7 +488,7 @@ cd mia-cassa
 ./installa.sh --avvio</pre>
     (<code>--avvio</code> la apre all'accensione; senza, si apre dal menu). Chiede la password dell'utente per installare le librerie.</li>
   <li>Kalù va in <code>~/.local/share/mia-cassa</code>, con l'icona nel menu Ufficio e sul desktop; così si aggiorna da sola senza password.</li>
-  <li>Apri Kalù › <b>Cassa</b> › attivazione come per Android (punti 4–5 di 3.1) › verifiche comuni (3.4).</li>
+  <li>Apri Kalù › <b>Cassa</b> › attivazione come per Android (punti 4–6 di 3.1) › verifiche comuni (3.4).</li>
 </ol>
 <p class="muted">Nota per REDIPOS: la versione Raspberry si compila solo lanciando a mano "Build Windows e Raspberry Pi" con l'opzione Raspberry.</p>
 
@@ -433,7 +499,8 @@ cd mia-cassa
   <li>Scontrino di prova da 0,10 € e annullo: tutti e due sulla RT e nel registro.</li>
   <li>Se ci sono: seconda attività fiscale (seconda RT e POS 2), POS (<b>Prova il collegamento</b>), pagAmico, stampanti comande e centri di produzione.</li>
   <li><b>Impostazioni › Dati, privacy e backup › Fai ora</b>: backup nel cloud riuscito (serve il pacchetto backup).</li>
-  <li>Operatori (PIN) e permessi; profilo della cassa (sezione 4.2).</li>
+  <li>Operatori (PIN) e permessi per sezione (sezione 2b.6); profilo della cassa (sezione 4.2).</li>
+  <li><b>Funzioni della cassa</b> (sezione 2b): accese quelle che servono; prova ognuna (es. un palmare che entra, un ordine sul monitor cucina).</li>
   <li>Nel backoffice: la cassa è <b>online</b>, con seriale, versione e pacchetti giusti.</li>
 </ol>
 </section>
@@ -452,6 +519,7 @@ cd mia-cassa
 
 <h4>4.1 · Cassa aggiuntiva (clone della principale)</h4>
 <ol>
+  <li>Sulla cassa principale deve essere accesa la funzione <b>Casse aggiuntive</b> (sezione 2b).</li>
   <li>Installa l'app sul nuovo dispositivo (sezione 3.1, 3.2 o 3.3), <b>senza</b> attivare la licenza.</li>
   <li>Sulla <b>cassa principale</b>: <b>Impostazioni › Casse aggiuntive</b> e leggi il <b>codice della cassa principale</b>.</li>
   <li>Sul nuovo dispositivo: <b>Come userai questo dispositivo?</b> › <b>Cassa aggiuntiva</b> › scegli la cassa principale trovata in rete › scrivi il codice › nome (es. "Cassa bar") › <b>Collega</b>.</li>
@@ -472,6 +540,7 @@ cd mia-cassa
       <li><b>Alimentari:</b> banco, tasto <b>PESO</b>, etichette e scontrini della bilancia, "Conti dei tavoli".</li>
     </ul>
     Il profilo può solo togliere: il limite restano i pacchetti della licenza.</li>
+  <li><b>Funzioni della cassa</b>: la nuova cassa parte dalla base; nel backoffice <b>Licenza e casse › Funzioni</b> accendi solo quelle che le servono (sezione 2b).</li>
   <li>Imposta RT, POS, stampanti comande, reparti, punto cassa della nuova cassa (verifiche 3.4).</li>
   <li>Nel catalogo del cliente scegli <b>dove c'è il tasto</b> di ogni prodotto (sezione 5, punto 4): i prodotti ci sono ovunque, i tasti solo dove servono.</li>
 </ol>
@@ -635,6 +704,14 @@ cd mia-cassa
 <ul>
   <li>Backoffice › <b>Aggiornamenti dell'app</b> › <b>Aggiorna ora le N casse non aggiornate</b>, oppure dalla singola cassa. Windows e Raspberry si aggiornano da soli; Android chiede <b>Installa</b> sul posto.</li>
   <li>Pagine di palmari, monitor, kiosk ed eliminacode locali arrivano dalla cassa: si aggiornano aggiornando la cassa.</li>
+  <li>Dopo ogni aggiornamento importante controllare nel backoffice che <b>tutte le casse del locale abbiano la stessa versione</b> (Licenza e casse). Una cassa offline si aggiorna quando si riaccende.</li>
+  <li class="muted">Nota per REDIPOS: la versione Windows si compila sul PC Ufficio (compilatore "kalu-win"), che deve avere <b>Inno Setup 6</b> installato per tutti gli utenti; senza, la compilazione si ferma al passo "Installatore" e le casse Windows restano indietro.</li>
+</ul>
+<h4>Area tecnico (in cassa)</h4>
+<ul>
+  <li><b>Impostazioni › Assistenza › Area tecnico</b>, con la password tecnico (o codice di 6 cifre; libera se la cassa è in modalità prova o in assistenza remota).</li>
+  <li>Dentro: <b>Funzioni di questa cassa</b> (sezione 2b), <b>Diagnostica e periferiche</b>, <b>Prova di carico</b> (modalità prova, nessuno scontrino fiscale), <b>Registro errori</b>.</li>
+  <li>Prima di riconsegnare la cassa: uscire dalla modalità prova (banner rosso in alto: chiudere e riaprire Kalù).</li>
 </ul>
 <h4>Assistenza remota</h4>
 <ul>
@@ -650,7 +727,8 @@ cd mia-cassa
   <li>Errori: carta della RT finita, RT staccata durante la stampa, POS che rifiuta, Wi-Fi spento 5 minuti (la cassa continua).</li>
   <li>Palmari, monitor, kiosk, schermi: tutti autorizzati e online; una comanda arriva ovunque.</li>
   <li>Fine giornata: <b>Giornata › Chiudi</b> → Z su tutte le RT, backup fatto.</li>
-  <li>Backoffice: casse online, nessuna voce rossa in <b>Da fare</b>.</li>
+  <li>Backoffice: casse online, <b>tutte alla stessa versione</b>, funzioni di ogni cassa controllate, nessuna voce rossa in <b>Da fare</b>.</li>
+  <li>Tavolo bloccato: un palmare entra in un tavolo, sulla cassa lo stesso tavolo è <b>in uso</b> (solo lettura); dopo 2 minuti fermo si libera da solo, oppure <b>Sblocca</b> in cassa.</li>
 </ol>
 <p><b>Mai provati su macchine vere (segnalare l'esito a REDIPOS):</b> RT Axon G100, POS Nexi, pagAmico, bilance Dibal, Helmac da cassa Android (errore HFT aperto), kiosk con POS e pagAmico veri, biglietto del kiosk, eliminacode su TV vera e box Android (voce), display VFD e POS a doppio schermo, palmari con la SIM.</p>
 </section>
