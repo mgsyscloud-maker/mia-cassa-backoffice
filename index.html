@@ -221,7 +221,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
 <div class="man">
 <div class="card man-testa">
   <div class="row"><div class="grow"><h2 style="margin:0">📘 Manuale di installazione Kalù</h2>
-  <div class="muted">Per i tecnici REDIPOS e dei rivenditori · aggiornato al 28/12/2026 · app <b>1.0.375</b> (Android, Windows, Raspberry Pi)</div></div>
+  <div class="muted">Per i tecnici REDIPOS e dei rivenditori · aggiornato al 28/12/2026 · app <b>1.0.376</b> (Android, Windows, Raspberry Pi)</div></div>
   <button id="manStampa">Stampa / salva PDF</button></div>
   <div class="man-cerca"><input id="manCerca" placeholder="Cerca nel manuale (es. Dibal, kiosk, firewall, 8080)…"></div>
   <div class="man-indice" id="manIndice"></div>
@@ -279,6 +279,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <tr><td>23/12</td><td>1.0.371 → 1.0.372</td><td><b>Funzioni delle casse aggiuntive</b> scelte dal backoffice (oltre al profilo); in alto nel backoffice la cassa aggiuntiva scelta.</td></tr>
   <tr><td>28/12</td><td><b>1.0.373</b></td><td>Casse aggiuntive <b>di nuovo collegate</b> dopo la 1.0.369 (dipendono solo dalla licenza) e striscia arancione con il motivo vero se la principale rifiuta.</td></tr>
   <tr><td>28/12</td><td><b>1.0.375</b></td><td>Prova di carico del 28/12: la cassa principale <b>non registra più due volte</b> la stessa vendita di una cassa aggiuntiva tornata in rete (quando la prima risposta si perdeva); l'incasso dal palmare aspetta fino a <b>45 secondi</b> il suo turno sulla stampante fiscale prima di dire "cassa molto occupata".</td></tr>
+  <tr><td>28/12</td><td><b>1.0.376</b></td><td><b>Kalù si apre una volta sola.</b> Su Windows, se è già aperta (avvio automatico, doppio clic sull'icona, riapertura dopo l'aggiornamento), la seconda non parte e torna davanti quella già aperta. Su Android niente più copie doppie tra le app recenti.</td></tr>
 </table>
 
 <h4>Cose ancora aperte (da sapere prima di installare)</h4>
@@ -514,7 +515,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <li>Apri Kalù › <b>Cassa</b> › attivazione come per Android (punti 4–6 di 3.1).</li>
   <li>Verifiche comuni (3.4).</li>
 </ol>
-<p class="muted">Gli aggiornamenti si installano da soli in silenzio e Kalù si riapre. Su Windows Kalù può anche: fare da PC per HFT delle bilance Helmac, pilotare un display VFD 2×20 e aprire lo schermo del cliente sul secondo monitor.</p>
+<p class="muted">Kalù si apre <b>una volta sola</b> (dalla 1.0.376): un doppio clic sull'icona con Kalù già aperta riporta davanti quella aperta. Se la si vede due volte, la cassa ha una versione più vecchia: aggiornarla. Gli aggiornamenti si installano da soli in silenzio e Kalù si riapre. Su Windows Kalù può anche: fare da PC per HFT delle bilance Helmac, pilotare un display VFD 2×20 e aprire lo schermo del cliente sul secondo monitor.</p>
 
 <h4>3.3 · Raspberry Pi</h4>
 <table class="t"><tr><td>Requisiti</td><td>Raspberry Pi 4 o 5 (o altro Linux ARM 64 bit) con <b>Raspberry Pi OS a 64 bit</b> con desktop, utente con sudo, internet durante l'installazione.</td></tr></table>
