@@ -221,7 +221,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
 <div class="man">
 <div class="card man-testa">
   <div class="row"><div class="grow"><h2 style="margin:0">📘 Manuale di installazione Kalù</h2>
-  <div class="muted">Per i tecnici REDIPOS e dei rivenditori · aggiornato al 23/12/2026 · app <b>1.0.369</b> (Android, Windows, Raspberry Pi)</div></div>
+  <div class="muted">Per i tecnici REDIPOS e dei rivenditori · aggiornato al 28/12/2026 · app <b>1.0.373</b> (Android, Windows, Raspberry Pi)</div></div>
   <button id="manStampa">Stampa / salva PDF</button></div>
   <div class="man-cerca"><input id="manCerca" placeholder="Cerca nel manuale (es. Dibal, kiosk, firewall, 8080)…"></div>
   <div class="man-indice" id="manIndice"></div>
@@ -274,6 +274,10 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <tr><td>18/12</td><td>1.0.356 → 1.0.358</td><td><b>Area tecnico</b> in cassa con password tecnico (diagnostica, prova di carico, registro errori); assistenza remota anche in modalità prova; quote già pagate protette.</td></tr>
   <tr><td>19–22/12</td><td>1.0.359 → 1.0.368</td><td><b>Blocco dei tavoli</b>: un tavolo si lavora da un solo punto alla volta (palmare, cassa, cassa aggiuntiva), si libera da solo dopo 2 minuti fermo, <b>Sblocca</b> in cassa; ordini QR che aspettano lo sblocco; prove di carico con 50 tavoli; velocità sotto carico.</td></tr>
   <tr><td>23/12</td><td><b>1.0.369</b></td><td><b>Funzioni di ogni singola cassa</b> (base per versione + funzioni accese a mano dal backoffice o dall'Area tecnico); <b>permessi degli operatori in cinque sezioni</b> (Cassa, Sala, Magazzino, Marketing e gift, Gestione); nel backoffice l'ambiente e la cassa su cui lavori scritti grandi in alto.</td></tr>
+  <tr><td>23/12</td><td>1.0.370</td><td>Impostazioni › Pacchetti: "N di 25 nella licenza · M accesi su questa cassa"; ogni pacchetto è <b>Acceso</b>, <b>Nella licenza, spento qui</b> o <b>Non nella licenza</b>.</td></tr>
+  <tr><td>23/12</td><td>portale, cloud 0084–0085</td><td><b>Backoffice per aree</b> (Punto cassa, Ristorazione, Fiscale, Hardware, Assistenza, Menu e vendite, Personale) e <b>livelli</b> (Produttore › Rivenditori › Tecnici); il produttore cerca i clienti in tutti i rivenditori, lavora come un rivenditore e prende in carico i clienti (sezione 1c).</td></tr>
+  <tr><td>23/12</td><td>1.0.371 → 1.0.372</td><td><b>Funzioni delle casse aggiuntive</b> scelte dal backoffice (oltre al profilo); in alto nel backoffice la cassa aggiuntiva scelta.</td></tr>
+  <tr><td>28/12</td><td><b>1.0.373</b></td><td>Casse aggiuntive <b>di nuovo collegate</b> dopo la 1.0.369 (dipendono solo dalla licenza) e striscia arancione con il motivo vero se la principale rifiuta.</td></tr>
 </table>
 
 <h4>Cose ancora aperte (da sapere prima di installare)</h4>
@@ -283,6 +287,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <li><b>Dibal, RT Axon, POS Nexi, pagAmico, kiosk, eliminacode su TV:</b> scritti dai protocolli dei produttori, da confermare sul campo (sezione 11).</li>
   <li><b>Commercialista:</b> voce unica sullo scontrino, buono per ticket oltre il conto (spento di serie), tabacchi a IVA 0 natura N2.</li>
   <li><b>Prezzi</b> da mettere in Base e pacchetti: Kiosk, Solo kiosk, Eliminacode, Solo eliminacode, Display pubblicità.</li>
+  <li><b>Casse aggiuntive ferme con la 1.0.369:</b> si ricollegano aggiornando la <b>principale</b> alla 1.0.373 o successiva.</li>
   <li><b>Aggiornamento alla 1.0.369:</b> le casse già installate <b>ripartono dalla base</b>. Dopo l'aggiornamento riaccendere le funzioni di ogni cassa (sezione 2b), altrimenti palmari, monitor cucina, fidelity, delivery, kiosk, eliminacode, report, clienti e operatori restano spenti.</li>
 </ul>
 </section>
@@ -370,6 +375,35 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
 </table>
 </section>
 
+<section class="card" data-man="livelli" data-titolo="1c · Il backoffice: aree e livelli">
+<h3>1c · Il backoffice: aree e livelli</h3>
+<h4>Livelli</h4>
+<ul>
+  <li><b>Produttore</b> (REDIPOS): vede tutti i rivenditori con i loro numeri, ne crea di nuovi e manda il codice invito all'amministratore. REDIPOS è anche <b>rivenditore</b> dei suoi clienti diretti.</li>
+  <li><b>Rivenditore</b> → i suoi <b>tecnici</b> (codici temporanei e bracciali per la cassa, sezione 1b) → clienti → locali → casse.</li>
+  <li><b>Titolare</b> e <b>responsabile</b> del cliente: vedono solo i loro locali.</li>
+  <li>In cima al menu si legge il livello: Produttore e rivenditore, Rivenditore, Titolare o Responsabile.</li>
+</ul>
+<h4>Cosa può fare il produttore sui clienti dei rivenditori</h4>
+<ul>
+  <li><b>Cerca in tutti i rivenditori:</b> nella scelta del cliente, casella "Cerca un cliente in tutti i rivenditori"; toccando un risultato si entra nel suo rivenditore.</li>
+  <li><b>Lavora come</b> un rivenditore (Produttore › Rivenditori): accesso temporaneo da amministratore, uno alla volta; in cima si legge "Produttore · come &lt;rivenditore&gt;". Tornando a REDIPOS l'accesso si toglie. Intanto "Da fare" mostra insieme le voci di REDIPOS e di quel rivenditore.</li>
+  <li><b>Prendi in carico i clienti:</b> sposta i clienti scelti a un altro rivenditore (di solito REDIPOS) con locali, licenze, ore, contratti e casse; le casse ricevono i tecnici del nuovo rivenditore.</li>
+</ul>
+<h4>Le aree, dentro un locale</h4>
+<table class="t">
+  <tr><th>Area</th><th>Cosa c'è</th></tr>
+  <tr><td><b>Punto cassa</b></td><td>Funzioni e profilo di ogni cassa · Licenza e casse · Sicurezza e aspetto · Scheda punto vendita</td></tr>
+  <tr><td><b>Ristorazione</b></td><td>Sale e tavoli · Palmari dei camerieri · Monitor cucina e pass</td></tr>
+  <tr><td><b>Fiscale</b></td><td>Registratori telematici (RT) · Dati fiscali e ricevute · Fatture elettroniche</td></tr>
+  <tr><td><b>Hardware</b></td><td>PC, tablet e casse · Display cliente e schermi · Stampanti comande · Eliminacode · Bilance · POS e cassa automatica · Rete</td></tr>
+  <tr><td><b>Assistenza</b></td><td>Collegamento remoto · Diagnosi ed errori · Ore e interventi · Seriali e copie · Kiosk dal vivo · Registro · Report interventi</td></tr>
+  <tr><td><b>Menu e vendite</b></td><td>Prodotti · Canali · Clienti e fidelity · Regole della fidelity · Convenzioni · Avvisi WhatsApp · Incassi · Report via email</td></tr>
+  <tr><td><b>Personale</b></td><td>Operatori e permessi · Accessi al backoffice</td></tr>
+</table>
+<p class="muted">In alto, grande, c'è sempre l'ambiente su cui lavori («Stai lavorando su cliente · locale») e la cassa scelta (o «Tutto il locale»): toccalo per cambiare. Se una modifica del backoffice non si vede, ricarica la pagina con <b>Ctrl+F5</b>. Le Sale e tavoli oggi si impostano ancora nell'app (Impostazioni › Sale e tavoli).</p>
+</section>
+
 <section class="card" data-man="backoffice" data-titolo="2 · Preparare il locale nel backoffice">
 <h3>2 · Preparare il locale nel backoffice</h3>
 <ol>
@@ -385,7 +419,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   </li>
   <li>Salva: compare il riepilogo <b>Da addebitare</b>; l'elenco è in <b>Licenza e casse › Addebiti</b>.</li>
   <li>Annota il <b>codice licenza</b>.</li>
-  <li>Dopo l'attivazione della cassa (sezione 3): <b>Licenza e casse › Funzioni</b> sotto la cassa, per accendere quello che deve usare (sezione 2b).</li>
+  <li>Dopo l'attivazione della cassa (sezione 3): <b>Punto cassa › Funzioni e profilo di ogni cassa</b> (oppure <b>Licenza e casse › Funzioni</b> sotto la cassa), per accendere quello che deve usare (sezione 2b).</li>
 </ol>
 <p class="avviso">⚠ Un locale = una licenza = un codice. Per un secondo punto vendita serve un <b>nuovo locale</b> con la sua licenza (sezione 5), non una cassa in più.</p>
 </section>
@@ -426,7 +460,9 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <li><b>A pagamento:</b> una funzione si usa solo se è <b>accesa sulla cassa</b> e il suo pacchetto è <b>nella licenza</b>. Accenderla non la fa pagare: si addebita aggiungendo il pacchetto alla licenza (sezione 2).</li>
   <li><b>Messaggi in cassa:</b> "<i>pacchetto non attivo</i>" = manca nella licenza (lo attiva il rivenditore); "<i>non accesa su questa cassa</i>" = è nella licenza ma spenta su quella cassa (la accende il tecnico).</li>
   <li><b>Backup nel cloud:</b> vale per tutto il locale e non si spegne cassa per cassa (serve per sostituire una cassa guasta).</li>
-  <li><b>Casse aggiuntive (cloni):</b> seguono le funzioni della loro cassa principale. Il collegamento dipende solo dal numero di casse nella licenza: non si accende e non si spegne cassa per cassa.</li>
+  <li><b>Casse aggiuntive (cloni):</b> il <b>collegamento</b> dipende solo dal numero di casse nella licenza: non si accende e non si spegne cassa per cassa. Le <b>funzioni</b> dell'aggiuntiva si scelgono dal backoffice (Punto cassa › Funzioni e profilo di ogni cassa, riquadro Casse aggiuntive › <b>Scegli le funzioni</b>); finché non si sceglie niente usa <b>tutte</b> quelle della licenza. Serve l'app aggiornata sia sulla principale sia sull'aggiuntiva. Dall'Area tecnico dell'aggiuntiva le funzioni si vedono ma si cambiano dal backoffice.</li>
+  <li><b>In cassa, Impostazioni › Pacchetti</b> mostra quanti pacchetti sono nella licenza e quanti accesi su quella cassa: verde <b>Acceso</b>, giallo <b>Nella licenza, spento qui</b> (lo accende il tecnico), lucchetto <b>Non nella licenza</b> (lo aggiunge il rivenditore).</li>
+  <li><b>Backup nel cloud</b> e <b>casse aggiuntive</b> non compaiono nell'elenco delle funzioni: valgono per tutto il locale.</li>
   <li><b>Palmari e monitor cucina</b> si collegano alla cassa principale: le funzioni <b>Palmari</b> e <b>Monitor cucina</b> vanno accese su quella cassa.</li>
   <li><b>Profilo della cassa</b> (Completa, Ristorante, Bar, Alimentari, sezione 4.2) e funzioni si sommano: il profilo cambia il modo di lavorare, le funzioni dicono cosa si può usare.</li>
   <li><b>Modalità prova</b> (Area tecnico › Prova di carico): tutte le funzioni della licenza restano accese, anche se spente sulla cassa.</li>
@@ -434,7 +470,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
 </ul>
 
 <h4>2b.5 · Casse già installate prima della 1.0.369</h4>
-<p class="avviso">⚠ Con l'aggiornamento alla 1.0.369 <b>tutte le casse collegate a una licenza ripartono dalla base</b>. Subito dopo l'aggiornamento, per ogni cassa: backoffice › <b>Licenza e casse › Funzioni</b> › <b>Accendi tutto quello della licenza</b> (oppure scegli quelle che usava) › <b>Salva</b>. Poi controllare in cassa che palmari, monitor cucina, kiosk ed eliminacode si colleghino.</p>
+<p class="avviso">⚠ Con l'aggiornamento alla 1.0.369 <b>tutte le casse collegate a una licenza ripartono dalla base</b>. Subito dopo l'aggiornamento, per ogni cassa: backoffice › <b>Punto cassa › Funzioni e profilo di ogni cassa</b> (o Licenza e casse › Funzioni) › <b>Accendi tutto quello della licenza</b> (oppure scegli quelle che usava) › <b>Salva</b>. Poi controllare in cassa che palmari, monitor cucina, kiosk ed eliminacode si colleghino.</p>
 
 <h4>2b.6 · Permessi degli operatori in cinque sezioni</h4>
 <p>In cassa (<b>Impostazioni › Operatori, PIN, bracciali e permessi</b>) e nel backoffice (<b>Personale › Operatori e permessi</b>) i permessi sono divisi per sezione; ogni sezione ha il tasto <b>Tutti / Togli tutti</b> e i singoli permessi. I ruoli pronti (Amministratore, Responsabile, Cassiere, Cameriere…) restano e si personalizzano.</p>
@@ -520,12 +556,14 @@ cd mia-cassa
 
 <h4>4.1 · Cassa aggiuntiva (clone della principale)</h4>
 <ol>
-  <li>Sulla cassa principale deve essere accesa la funzione <b>Casse aggiuntive</b> (sezione 2b).</li>
+  <li>La licenza deve avere abbastanza <b>Casse comprese</b>; la principale deve avere la <b>1.0.373</b> o successiva (con la 1.0.369–1.0.372 le aggiuntive restano scollegate).</li>
   <li>Installa l'app sul nuovo dispositivo (sezione 3.1, 3.2 o 3.3), <b>senza</b> attivare la licenza.</li>
   <li>Sulla <b>cassa principale</b>: <b>Impostazioni › Casse aggiuntive</b> e leggi il <b>codice della cassa principale</b>.</li>
   <li>Sul nuovo dispositivo: <b>Come userai questo dispositivo?</b> › <b>Cassa aggiuntiva</b> › scegli la cassa principale trovata in rete › scrivi il codice › nome (es. "Cassa bar") › <b>Collega</b>.</li>
   <li>Sulla cassa aggiuntiva: scegli la sua <b>stampante fiscale</b> e il <b>punto cassa</b>; se serve POS e display cliente.</li>
+  <li>Se serve, nel backoffice scegli <b>profilo</b> e <b>funzioni</b> dell'aggiuntiva (Punto cassa › Funzioni e profilo di ogni cassa, riquadro Casse aggiuntive). Scegliendo l'aggiuntiva, in alto si legge «➕ nome · aggiuntiva di …».</li>
   <li>Prova: un conto aperto sulla principale si vede sull'aggiuntiva; uno scontrino esce sulla RT dell'aggiuntiva.</li>
+  <li>Striscia arancione sull'aggiuntiva: legge il motivo. «Cassa principale non raggiungibile» = rete o principale spenta; se dice che la principale rifiuta (licenza, codice, versione diversa) si corregge sulla principale.</li>
 </ol>
 <p class="muted">Da sapere: l'aggiuntiva non fa backup proprio; l'assistenza remota la raggiunge dalla principale (menu degli schermi › "🖥 Cassa aggiuntiva · nome"). Su Windows ha il server spento: per farle da PC delle bilance Helmac serve il Ponte HFT. La principale abbina al massimo (casse della licenza − 1) aggiuntive.</p>
 
@@ -541,7 +579,7 @@ cd mia-cassa
       <li><b>Alimentari:</b> banco, tasto <b>PESO</b>, etichette e scontrini della bilancia, "Conti dei tavoli".</li>
     </ul>
     Il profilo può solo togliere: il limite restano i pacchetti della licenza.</li>
-  <li><b>Funzioni della cassa</b>: la nuova cassa parte dalla base; nel backoffice <b>Licenza e casse › Funzioni</b> accendi solo quelle che le servono (sezione 2b).</li>
+  <li><b>Funzioni della cassa</b>: la nuova cassa parte dalla base; nel backoffice <b>Punto cassa › Funzioni e profilo di ogni cassa</b> accendi solo quelle che le servono (sezione 2b).</li>
   <li>Imposta RT, POS, stampanti comande, reparti, punto cassa della nuova cassa (verifiche 3.4).</li>
   <li>Nel catalogo del cliente scegli <b>dove c'è il tasto</b> di ogni prodotto (sezione 5, punto 4): i prodotti ci sono ovunque, i tasti solo dove servono.</li>
 </ol>
