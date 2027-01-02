@@ -221,7 +221,7 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
 <div class="man">
 <div class="card man-testa">
   <div class="row"><div class="grow"><h2 style="margin:0">📘 Manuale di installazione Kalù</h2>
-  <div class="muted">Per i tecnici REDIPOS e dei rivenditori · aggiornato al 29/12/2026 · app <b>1.0.378</b> (Android, Windows, Raspberry Pi)</div></div>
+  <div class="muted">Per i tecnici REDIPOS e dei rivenditori · aggiornato al 02/01/2027 · app <b>1.0.380</b> (Android, Windows, Raspberry Pi)</div></div>
   <button id="manStampa">Stampa / salva PDF</button></div>
   <div class="man-cerca"><input id="manCerca" placeholder="Cerca nel manuale (es. Dibal, kiosk, firewall, 8080)…"></div>
   <div class="man-indice" id="manIndice"></div>
@@ -282,6 +282,8 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <tr><td>28/12</td><td>1.0.376, cloud 0087–0088</td><td><b>Sale e tavoli dal backoffice</b> (Ristorazione › Sale e tavoli: sale, coperto, tavoli; la cassa li riceve in 30 secondi, un tavolo con un conto aperto non si cancella mai). <b>Tecnici con un accesso proprio al backoffice</b> (Rivenditore › Tecnici › Accesso): vedono clienti, Da fare, Manuale e i loro interventi, senza licenze, prezzi e anagrafiche.</td></tr>
   <tr><td>28/12</td><td><b>1.0.377</b></td><td><b>Kalù si apre una volta sola.</b> Su Windows, se è già aperta (avvio automatico, doppio clic sull'icona, riapertura dopo l'aggiornamento), la seconda non parte e torna davanti quella già aperta. Su Android niente più copie doppie tra le app recenti.</td></tr>
   <tr><td>29/12</td><td><b>1.0.378</b></td><td>Eliminacode: <b>ogni cassa ha il suo sportello</b> anche se aggiuntiva (prima prendeva quello della principale: <b>va scelto di nuovo sulle casse aggiuntive</b>) e chi è libero <b>aiuta le altre code</b>, in cassa e dalla pagina operatore (sezione 9).</td></tr>
+  <tr><td>02/01</td><td>1.0.380</td><td><b>Aspetto nuovo: Incasso a tutto schermo</b> con banconote pronte, tastierino e resto in grande; tasto <b>Contanti</b> accanto a Incassa. Aspetto classico: il totale non esce più dal bordo quando i tasti sono tanti (sezione 2b).</td></tr>
+  <tr><td>02/01</td><td>1.0.379</td><td><b>Aspetto nuovo della cassa</b>, accanto a quello classico che resta di serie: menu a scomparsa, conto a sinistra o a destra, Cliente e Fidelity sempre in vista, tastierino che si apre con un tocco. Si accende dall'Area tecnico (sezione 2b).</td></tr>
 </table>
 
 <h4>Cose ancora aperte (da sapere prima di installare)</h4>
@@ -487,6 +489,15 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top
   <tr><td><b>Gestione</b></td><td>report e incassi, chiusure X/Z, operatori e permessi, backup, tutte le altre impostazioni</td></tr>
 </table>
 <p class="muted">Il nuovo permesso <b>buoni</b> è stato dato da solo agli operatori che avevano già impostazioni, marketing o annulla conto. Un operatore non vede una funzione se manca il permesso <b>oppure</b> se la funzione è spenta su quella cassa.</p>
+<h4>Aspetto nuovo della cassa (in prova)</h4>
+<ol>
+  <li>In cassa: <b>Impostazioni › Dati, privacy e backup › Area tecnico</b> (password tecnico o codice) › accendi <b>Aspetto nuovo della cassa (in prova)</b>. Finché è spento nessuno vede la scelta e la cassa resta classica.</li>
+  <li>L'operatore entra col suo PIN, tocca il suo nome › <b>Aspetto, colori e lingua</b> › <b>Aspetto della cassa: Nuovo</b>. Vale solo per lui; senza operatori vale per tutta la cassa.</li>
+  <li>Nello stesso pannello sceglie menu <b>a scomparsa</b> o <b>sempre aperto</b>, menu e conto <b>a sinistra</b> o <b>a destra</b>, categorie <b>di lato</b> o <b>in alto</b>. Dal conto, con un tocco, apre e chiude il tastierino e sposta il conto dall'altro lato.</li>
+  <li><b>Incassa</b> apre l'incasso a tutto schermo: tocca la banconota o scrivi quanto dà il cliente, leggi il resto, poi <b>Contanti</b> o <b>Carta</b>. Da <b>Altri modi</b>: buoni, in conto cliente, segue fattura, non fiscale. Il tasto <b>Contanti</b> accanto a Incassa chiude subito, senza aprire niente.</li>
+  <li>Per tornare indietro: stesso pannello › <b>Classico</b>, oppure spegni la voce nell'Area tecnico.</li>
+</ol>
+<p class="muted">Cambia solo la disposizione della schermata: scontrini, comande, permessi e pagamenti sono gli stessi. Su telefoni e schermi stretti resta il classico.</p>
 </section>
 
 <section class="card" data-man="base" data-titolo="3 · Installazione base della cassa (per sistema operativo)">
